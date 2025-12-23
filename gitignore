@@ -1,0 +1,4 @@
+node_modules/
+registrations.xlsx
+lock.json
+.env

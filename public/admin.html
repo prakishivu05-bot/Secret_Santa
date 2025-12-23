@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin</title></head>
+<body style="text-align:center;margin-top:100px">
+<h2>🎅 Admin Panel</h2>
+<input id="pwd" type="password" placeholder="Admin Password">
+<br><br>
+<button onclick="gen()">Generate 🎁</button>
+<script>
+function gen(){
+fetch("/generate",{method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({password:pwd.value})})
+.then(r=>r.text()).then(alert);
+}
+</script>
+</body>
+</html>

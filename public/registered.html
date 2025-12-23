@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registered 🎄</title>
+<script src="snow.js"></script>
+<style>
+body{background:linear-gradient(#165b33,#b11226);height:100vh;display:flex;justify-content:center;align-items:center;}
+.card{background:white;padding:45px;width:540px;border-radius:22px;text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>🎄 You’re Registered!</h2>
+<p>🎁 Gift Exchange: <b>2nd January 2026 – Evening</b></p>
+<p>💰 Minimum Budget: ₹200</p>
+
+<h3>🎄 Registered Rotaractors</h3>
+<ul id="list"></ul>
+
+<p><i>
+Christmas isn’t about gifts, it’s about hearts coming together,
+spreading joy, kindness, and unforgettable memories ❤️
+</i></p>
+
+<button onclick="done()">Done</button>
+</div>
+
+<script>
+/* BLOCK DIRECT ACCESS */
+if(sessionStorage.getItem("allow")!=="yes"){
+ location.href="/";
+}
+
+/* LOAD NAMES */
+fetch("/players").then(r=>r.json()).then(n=>{
+ n.forEach(x=>{
+  let li=document.createElement("li");
+  li.innerText=x;
+  list.appendChild(li);
+ });
+});
+
+/* DONE */
+function done(){
+ sessionStorage.removeItem("allow");
+ location.href="/";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secret Santa 🎄</title>
+<script src="snow.js"></script>
+<style>
+body{background:linear-gradient(#b11226,#165b33);height:100vh;display:flex;justify-content:center;align-items:center;}
+.card{background:white;padding:40px;width:420px;border-radius:20px;text-align:center;}
+input,button{width:100%;padding:12px;margin:10px 0;}
+button{background:#165b33;color:white;border:none;}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>🎅 Secret Santa</h2>
+<input id="username" placeholder="Your Name">
+<input id="useremail" placeholder="Email Address">
+<input id="userphone" placeholder="Phone Number">
+
+<button onclick="register()">Register</button>
+</div>
+
+<script>
+function register() {
+  const name = document.getElementById("username").value.trim();
+  const email = document.getElementById("useremail").value.trim();
+  const phone = document.getElementById("userphone").value.trim();
+
+  if (name === "" || email === "" || phone === "") {
+    alert("All fields required");
+    return;
+  }
+
+  fetch("/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, phone })
+  })
+  .then(res => res.text())
+  .then(msg => {
+    if (msg === "Registered") {
+      sessionStorage.setItem("allow", "yes");
+      window.location.href = "/registered.html";
+    } else {
+      alert(msg);
+    }
+  })
+  .catch(() => alert("Server error"));
+}
+</script>
+
+</body>
+</html>
